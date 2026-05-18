@@ -1,0 +1,21 @@
+[project]
+name = "frontier-llm-safetyops"
+version = "0.1.0"
+description = "QA + SafetyOps platform for LLM agents in CI/CD"
+requires-python = ">=3.11"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/generate_synthetic_dataset.py" = ["E501"]
+"scripts/run_red_team_tests.py" = ["E501"]
+"scripts/demo_override.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
